@@ -1,0 +1,39 @@
+[project]
+name = "transmission-resume-parser"
+version = "0.1.0"
+description = "Transmission .resume files parser and generator"
+readme = "README.md"
+authors = [
+    { name = "dalbitresb12", email = "me@dalbitresb.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "bencode-py>=4.0.0",
+    "pydantic>=2.12.4",
+    "typing-extensions>=4.15.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.9.7,<0.10.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+ipykernel = [
+    "ipykernel>=7.1.0",
+]
+lint = [
+    "ruff>=0.14.4",
+]
+
+[tool.pyright]
+typeCheckingMode = "standard"
+ignore = [".venv/Lib/**"]
+
+[tool.ruff]
+line-length = 80
+
+[tool.ruff.format]
+line-ending = "lf"
+
+[tool.ruff.lint.isort]
+required-imports = ["from __future__ import annotations"]
